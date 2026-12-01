@@ -1,0 +1,7 @@
+# Allowlist: nothing enters the build context (so no .env) unless named here.
+*
+!pyproject.toml
+!uv.lock
+!.python-version
+!src
+**/__pycache__
