@@ -32,3 +32,6 @@ evals/reports/
 .DS_Store
 Thumbs.db
 .claude/settings.local.json
+
+# Spike output: transcripts and audio
+spikes/**/results/
