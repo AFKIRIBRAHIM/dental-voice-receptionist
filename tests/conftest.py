@@ -5,7 +5,6 @@ migrated once per run, and every test runs in a transaction that is rolled back.
 """
 
 import asyncio
-import sys
 from collections.abc import AsyncIterator, Callable, Iterator, Mapping
 from datetime import datetime
 from pathlib import Path
@@ -27,11 +26,10 @@ NOW = datetime(2026, 12, 7, 9, 0, tzinfo=CLINIC_TZ)
 
 def pytest_asyncio_loop_factories(
     config: pytest.Config, item: pytest.Item
-) -> Mapping[str, Callable[[], asyncio.AbstractEventLoop]] | None:
-    # psycopg's async mode cannot use Windows' default event loop.
-    if sys.platform == "win32":
-        return {"selector": asyncio.SelectorEventLoop}
-    return None
+) -> Mapping[str, Callable[[], asyncio.AbstractEventLoop]]:
+    # psycopg's async mode cannot use Windows' default (proactor) event loop. Elsewhere the
+    # default loop is already a selector loop. The hook must always return a mapping.
+    return {"selector": asyncio.SelectorEventLoop}
 
 
 @pytest.fixture(scope="session")
