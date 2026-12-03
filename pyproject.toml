@@ -7,10 +7,21 @@ authors = [
 ]
 requires-python = "==3.12.*"
 dependencies = [
+    "alembic>=1.20.1",
     "fastapi>=0.165.0",
+    "google-genai>=3.7.0",
+    "phonenumbers>=9.0.44",
+    "psycopg[binary]>=3.3.9",
     "pydantic-settings>=2.16.3",
+    "pyyaml>=6.0.4",
+    "sqlalchemy[asyncio]>=2.1.9",
+    "tzdata>=2026.6",
     "uvicorn>=0.55.0",
 ]
+
+[project.scripts]
+receptionist-seed = "receptionist.db.seed:main"
+receptionist-chat = "receptionist.cli.chat:main"
 
 [build-system]
 requires = ["uv_build>=0.9.16,<0.10.0"]
@@ -21,7 +32,9 @@ dev = [
     "httpx2>=2.17.0",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
     "ruff>=0.17.6",
+    "types-pyyaml>=6.0.12.20261122",
 ]
 
 [tool.ruff]
@@ -43,14 +56,19 @@ select = [
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101"] # assert is how pytest works
+"src/receptionist/cli/**" = ["T20"] # the terminal chat prints by design
 
 [tool.mypy]
 strict = true
-files = ["src", "tests"]
+files = ["src", "tests", "migrations"]
 plugins = ["pydantic.mypy"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = ["--import-mode=importlib", "--strict-markers", "--strict-config"]
+addopts = ["--import-mode=importlib", "--strict-markers", "--strict-config", "-m", "not llm"]
+markers = ["llm: calls the real LLM (needs GOOGLE_API_KEY, costs money); run with -m llm"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
 xfail_strict = true
 filterwarnings = ["error"]

@@ -16,6 +16,21 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # Database tests need a real Postgres: the double-booking constraint is Postgres-only.
+    services:
+      db:
+        image: postgres:17-bookworm
+        env:
+          POSTGRES_USER: receptionist
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_DB: receptionist
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U receptionist"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://receptionist:ci-only@127.0.0.1:5432/receptionist
     steps:
       # Pinned to commit hashes: tags can be moved, hashes cannot.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

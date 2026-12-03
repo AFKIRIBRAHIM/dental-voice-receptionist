@@ -33,7 +33,8 @@ Goal: show solid engineering (clean architecture, evaluation, observability, lat
 ## Architecture principles
 - Agent logic (state machine, prompts, tools, guardrails) is independent of the voice layer, so it can run in text mode for tests and later in speech-to-speech mode for benchmarking
 - Every external provider (STT, LLM, TTS, SMS, calendar) sits behind a small interface so it can be swapped
-- Conversation state machine: greeting -> identify -> intent -> task -> confirm -> close (+ escalate from any state)
+- Conversation state machine: greeting -> intent -> identify (only when the task needs it) -> task -> confirm -> close (+ escalate from any state); see ADR 5
+- Identity: phone number + date of birth must match exactly, last name loosely; verify before changing or revealing a booking
 - Latency budget: < ~800 ms from caller end-of-turn to agent audio; log latency per stage on every turn
 - Use fillers ("Let me check the calendar...") during tool calls; support barge-in
 - Normalise text before TTS (times, dates, prices spoken naturally per language)

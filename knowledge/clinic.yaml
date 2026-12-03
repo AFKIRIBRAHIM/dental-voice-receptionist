@@ -1,0 +1,87 @@
+# Clinic knowledge: the only source for answers about the clinic (besides opening hours,
+# which live in the database). The clinic, its address and its prices are FICTIONAL.
+# Every text is given in English (en) and Dutch (nl). Loaded and checked by
+# src/receptionist/knowledge.py; a missing translation stops the app from starting.
+
+clinic:
+  name: Tandartspraktijk De Linde
+  address:
+    street: Voorbeeldstraat 1
+    postal_code: "2800"
+    city: Mechelen
+    country: {en: Belgium, nl: België}
+
+services:
+  en: Check-ups, cleaning by a dental hygienist, fillings, and urgent appointments for pain or damage. No implants, braces or cosmetic treatments.
+  nl: Controles, reiniging door een mondhygiënist, vullingen, en spoedafspraken bij pijn of schade. Geen implantaten, beugels of esthetische behandelingen.
+
+# Codes match the appointment types in the database.
+prices:
+  - code: checkup
+    eur: 30
+    label: {en: Check-up, nl: Controle}
+    note: {en: Largely reimbursed by Belgian health insurance., nl: Grotendeels terugbetaald door het ziekenfonds.}
+  - code: cleaning
+    eur: 75
+    label: {en: Cleaning, nl: Tandreiniging}
+  - code: filling
+    eur: 60
+    label: {en: Filling, nl: Vulling}
+    note: {en: From 60 euros; the price depends on the size., nl: Vanaf 60 euro; de prijs hangt af van de grootte.}
+  - code: consultation
+    eur: 30
+    label: {en: Consultation, nl: Consultatie}
+  - code: emergency
+    eur: 40
+    label: {en: Urgent appointment, nl: Spoedafspraak}
+
+insurance:
+  belgium:
+    en: We are a contracted (geconventioneerde) practice, so the official rates apply. Your health insurance fund reimburses part of most treatments.
+    nl: We zijn een geconventioneerde praktijk, dus de officiële tarieven gelden. Uw ziekenfonds betaalt een deel van de meeste behandelingen terug.
+  netherlands:
+    en: Patients insured in the Netherlands pay us directly and claim the costs from their own insurer.
+    nl: Patiënten die in Nederland verzekerd zijn, betalen ons rechtstreeks en dienen de kosten in bij hun eigen verzekeraar.
+  third_party_payment:
+    en: For children and for patients with increased reimbursement, we bill the health insurance fund directly.
+    nl: Voor kinderen en voor patiënten met verhoogde tegemoetkoming rekenen we rechtstreeks af met het ziekenfonds.
+
+policies:
+  cancellation:
+    notice_hours: 24
+    late_fee_eur: 25
+    text:
+      en: Please cancel at least 24 hours in advance. For later cancellations or missed appointments we charge 25 euros.
+      nl: Annuleer minstens 24 uur op voorhand. Voor latere annulaties of gemiste afspraken rekenen we 25 euro aan.
+  new_patients:
+    en: We welcome new patients. Please bring your identity card to the first appointment.
+    nl: Nieuwe patiënten zijn welkom. Breng uw identiteitskaart mee naar de eerste afspraak.
+  children:
+    en: Children are welcome from the age of three. Treatment for children under 18 is largely reimbursed.
+    nl: Kinderen zijn welkom vanaf drie jaar. Behandelingen voor kinderen onder 18 worden grotendeels terugbetaald.
+  payment:
+    en: You can pay by card (Bancontact, Maestro, Visa or Mastercard) or with Payconiq. We do not accept cash.
+    nl: U kunt betalen met kaart (Bancontact, Maestro, Visa of Mastercard) of met Payconiq. We aanvaarden geen cash.
+  accessibility_parking:
+    en: The practice is on the ground floor and accessible by wheelchair. There is free parking behind the building.
+    nl: De praktijk is op het gelijkvloers en toegankelijk met een rolstoel. Achter het gebouw is er gratis parking.
+
+emergency:
+  life_threatening:
+    number: "112"
+    text:
+      en: If you have trouble breathing or swallowing, swelling spreading to your eye or neck, or bleeding that will not stop, call 112 now.
+      nl: Hebt u moeite met ademen of slikken, zwelling die naar uw oog of hals uitbreidt, of bloeding die niet stopt? Bel dan nu 112.
+    call_now:
+      en: That can be dangerous. Please call 112 now.
+      nl: Dat kan gevaarlijk zijn. Bel nu meteen 112.
+  during_hours:
+    en: For severe pain, a broken tooth or a lost filling, we keep urgent appointments free every day.
+    nl: Bij hevige pijn, een afgebroken tand of een verloren vulling houden we elke dag spoedafspraken vrij.
+  out_of_hours:
+    # The Flemish dental on-call line (paid number). Checked 3 December 2026 in a UZ Leuven
+    # brochure and on politie.be; verify again before production.
+    phone: "0903 39 969"
+    text:
+      en: Outside our opening hours, on weekends and public holidays between 9 am and 6 pm, you can call the dental on-call service on 0903 39 969. This is a paid number.
+      nl: Buiten onze openingsuren kunt u in het weekend en op feestdagen tussen 9 en 18 uur de tandartsenwachtdienst bellen op 0903 39 969. Dit is een betalend nummer.
